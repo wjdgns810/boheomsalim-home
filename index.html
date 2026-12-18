@@ -100,6 +100,7 @@
   .tab[aria-pressed="true"]{background:var(--mint); border-color:var(--green); color:var(--green-900);
     font-weight:800; box-shadow:0 8px 18px rgba(15,107,78,.12);}
   .tab[aria-pressed="true"] svg{color:var(--green);}
+  .tab span{overflow-wrap:anywhere;}
   .tab:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
   .tab-note{display:flex; align-items:center; gap:7px; margin:16px 0 0; font-size:12.5px; color:#8A9992; letter-spacing:-.3px;}
   .tab-note svg{width:15px; height:15px; flex:0 0 15px; color:var(--emerald);}
@@ -560,7 +561,7 @@
             <svg aria-hidden="true"><use href="#i-medical"/></svg><span>실손의료비</span>
           </button>
           <button class="tab" type="button" data-key="chronic" data-label="고당지 간편건강보험" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#i-chronic"/></svg><span>고당지(유병자)</span>
+            <svg aria-hidden="true"><use href="#i-chronic"/></svg><span>고당지<br>(유병자)</span>
           </button>
           <button class="tab" type="button" data-key="driver" data-label="운전자보험" aria-pressed="false">
             <svg aria-hidden="true"><use href="#i-driver"/></svg><span>운전자</span>
