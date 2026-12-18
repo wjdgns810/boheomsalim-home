@@ -186,10 +186,62 @@
   .card .more svg{width:14px; height:14px; transition:transform .18s;}
   .card:hover .more svg{transform:translateX(3px);}
   .cards--wide .card{flex:1 1 calc(50% - 9px); max-width:560px;}
+  /* ── 약속 카드 ─────────────────────────────── */
+  .promise-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;}
+  .promise{background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px 26px 26px;
+    box-shadow:var(--shadow-sm); transition:transform .18s, box-shadow .18s;}
+  .promise:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg);}
+  .promise .num{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px;
+    border-radius:12px; background:var(--mint); color:var(--green); font-size:13px; font-weight:800; margin-bottom:16px;}
+  .promise h3{margin:0 0 9px; font-size:18px; font-weight:800; letter-spacing:-.7px; color:var(--ink);}
+  .promise p{margin:0; font-size:13.5px; line-height:1.7; color:var(--gray);}
+
+  /* ── 보장분석 전/후 ──────────────────────── */
+  .compare{display:grid; grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr); align-items:stretch;
+    max-width:1040px; margin:0 auto;}
+  .ba{background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 26px 22px;}
+  .ba.after{border:1px solid #B9DCCB; box-shadow:0 18px 46px rgba(15,107,78,.12);}
+  .ba-tag{display:inline-block; padding:5px 12px; border-radius:999px; font-size:11.5px; font-weight:800;
+    letter-spacing:-.2px; background:#F1F4F3; color:#6E7D76;}
+  .ba.after .ba-tag{background:var(--mint); color:var(--green);}
+  .prem{margin:14px 0 0; font-size:13px; color:var(--gray); font-weight:600; letter-spacing:-.3px;}
+  .prem b{display:block; margin-top:3px; font-size:30px; font-weight:800; letter-spacing:-1.3px; color:var(--ink);}
+  .ba.after .prem b{color:var(--green);}
+  .ba ul{list-style:none; margin:18px 0 0; padding:0;}
+  .ba li{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0;
+    font-size:13.5px; color:var(--ink-2); border-top:1px dashed var(--line); letter-spacing:-.3px;}
+  .ba li:first-child{border-top:0; padding-top:2px;}
+  .ba li span{color:var(--gray);}
+  .ba li b{font-weight:700;}
+  .ba li.up b{color:var(--green);}
+  .delta{display:flex; align-items:center; justify-content:center;}
+  .delta .arrow{width:50px; height:50px; border-radius:50%; background:var(--green); color:#fff; display:grid;
+    place-items:center; box-shadow:0 12px 26px rgba(15,107,78,.24);}
+  .delta .arrow svg{width:23px; height:23px;}
+  .compare-foot{max-width:1040px; margin:20px auto 0; display:flex; align-items:center; justify-content:center;
+    gap:9px; background:var(--mint); border:1px solid #CFE8DB; border-radius:12px; padding:14px 18px;
+    font-size:14px; font-weight:800; color:var(--green); letter-spacing:-.4px; text-align:center;}
+  .compare-fine{max-width:1040px; margin:14px auto 0; font-size:11.5px; line-height:1.75; color:#95A49C; letter-spacing:-.1px;}
+
+  /* ── 자주 묻는 질문 ─────────────────────── */
+  .faq{max-width:920px; margin:0 auto;}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden;}
+  .faq details[open]{border-color:#C9E3D5; box-shadow:var(--shadow-sm);}
+  .faq summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px;
+    padding:18px 22px; font-size:15px; font-weight:700; color:var(--ink); letter-spacing:-.4px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary:focus-visible{outline:2px solid var(--green); outline-offset:-2px;}
+  .faq summary .q{flex:0 0 auto; color:var(--emerald); font-weight:800; font-size:15px;}
+  .faq summary .plus{margin-left:auto; flex:0 0 auto; font-size:20px; line-height:1; color:var(--gray); font-weight:400;}
+  .faq details[open] summary .plus{color:var(--green);}
+  .faq details[open] summary .plus::before{content:"−";}
+  .faq details:not([open]) summary .plus::before{content:"+";}
+  .faq .a{padding:0 22px 20px 45px; font-size:13.5px; line-height:1.8; color:var(--gray); letter-spacing:-.2px;}
+
   .fine{margin:20px 0 0; text-align:center; font-size:11.5px; color:#93A29B; letter-spacing:-.1px;}
 
   /* ── 점검 가이드 ────────────────────────────────── */
-  .guide-steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;}
+  .guide-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px;}
   .g-step{background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 22px; position:relative;}
   .g-step .n{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
     border-radius:10px; background:var(--green); color:#fff; font-size:13px; font-weight:800; margin-bottom:14px;}
@@ -246,6 +298,10 @@
     .hero h1{font-size:40px;}
     .apply-card{max-width:640px; margin:0 auto; width:100%;}
     .guide-steps{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .promise-grid{grid-template-columns:minmax(0,1fr); gap:12px;}
+    .compare{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);}
+    .ba{padding:22px 20px 18px;}
+    .prem b{font-size:26px;}
   }
   @media (max-width:900px){
     .card{flex:0 1 calc(50% - 9px);}
@@ -280,6 +336,13 @@
     .card .ic{width:46px; height:46px; margin-bottom:12px;}
     .card h3{font-size:16px;}
     .guide-steps{grid-template-columns:minmax(0,1fr); gap:12px;}
+    .compare{grid-template-columns:minmax(0,1fr);}
+    .delta{padding:12px 0;}
+    .delta .arrow{transform:rotate(90deg);}
+    .ba{padding:20px 18px 16px;}
+    .faq summary{padding:15px 16px; font-size:14px; gap:9px;}
+    .faq .a{padding:0 16px 16px 37px;}
+    .compare-foot{padding:13px 16px; font-size:13px;}
     .checks{padding:20px 18px;}
     .trust-inner{padding:18px; gap:10px;}
     .trust-item{font-size:12.5px;}
@@ -597,6 +660,32 @@
     </div>
   </div>
 
+  <!-- ③-1 세 가지 약속 -->
+  <section class="section" id="promise">
+    <div class="section-head">
+      <span class="eyebrow">Promise</span>
+      <h2>보험살림의 세 가지 약속</h2>
+      <p>점검은 부담 없이, 비교는 객관적으로, 상담은 고객님 방식대로.</p>
+    </div>
+    <div class="promise-grid">
+      <div class="promise">
+        <span class="num">01</span>
+        <h3>0원 전액 무료 점검</h3>
+        <p>추가 비용 없이, 가입 권유 부담 없이 지금 가입한 보험의 보장과 보험료 구성을 확인합니다.</p>
+      </div>
+      <div class="promise">
+        <span class="num">02</span>
+        <h3>전 보험사 비교 분석</h3>
+        <p>특정 상품을 먼저 권하지 않고, 여러 보험사의 상품 조건을 함께 비교해 드립니다.</p>
+      </div>
+      <div class="promise">
+        <span class="num">03</span>
+        <h3>편한 시간·장소 1:1 상담</h3>
+        <p>전화·문자·방문 등 원하시는 방법과 시간에 맞춰 1:1로 꼼꼼하게 점검해 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ④ 테마별 보장 카드 -->
   <section class="section" id="sec-car-life">
     <div class="section-head">
@@ -693,6 +782,50 @@
     </div>
   </section>
 
+  <!-- ⑥-1 보장분석 전 / 후 -->
+  <div class="section--soft">
+    <section class="section" id="compare">
+      <div class="section-head">
+        <span class="eyebrow">Before &amp; After</span>
+        <h2>눈으로 확인하는 보장분석 전 / 후</h2>
+        <p>불필요한 특약은 정리하고, 부족한 보장은 채우는 맞춤 리모델링 예시입니다.</p>
+      </div>
+
+      <div class="compare">
+        <div class="ba">
+          <span class="ba-tag">분석 전</span>
+          <p class="prem">월 보험료<b>187,000원</b></p>
+          <ul>
+            <li><span>일반암 진단비</span><b>1,000만 원</b></li>
+            <li><span>뇌혈관 진단비</span><b>500만 원</b></li>
+            <li><span>급성심근경색 진단비</span><b>500만 원</b></li>
+            <li><span>질병 수술비</span><b>30만 원</b></li>
+            <li><span>간병·치매 보장</span><b>없음</b></li>
+          </ul>
+        </div>
+
+        <div class="delta" aria-hidden="true">
+          <span class="arrow"><svg><use href="#i-arrow"/></svg></span>
+        </div>
+
+        <div class="ba after">
+          <span class="ba-tag">분석 후</span>
+          <p class="prem">월 보험료<b>152,000원</b></p>
+          <ul>
+            <li class="up"><span>일반암 진단비</span><b>3,000만 원</b></li>
+            <li class="up"><span>뇌혈관 진단비</span><b>2,000만 원</b></li>
+            <li class="up"><span>급성심근경색 진단비</span><b>2,000만 원</b></li>
+            <li class="up"><span>질병 수술비</span><b>100만 원</b></li>
+            <li class="up"><span>간병·치매 보장</span><b>1,000만 원</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="compare-foot">월 35,000원은 줄이고, 진단비·수술비 보장은 더 두텁게</p>
+      <p class="compare-fine">※ 위 사례는 이해를 돕기 위한 단순 예시이며, 실제 결과는 고객님의 가입 조건·연령·병력 등에 따라 달라질 수 있습니다.</p>
+    </section>
+  </div>
+
   <!-- ⑦ 점검 가이드 -->
   <div class="section--soft" id="guide">
     <section class="section">
@@ -704,23 +837,33 @@
       <div class="guide-steps">
         <div class="g-step">
           <span class="n">01</span>
-          <h3>신청</h3>
-          <p>이름·성별·생년월일·연락처만 남겨 주세요. 10초면 충분합니다.</p>
+          <h3>접수 확인 · 사전 안내</h3>
+          <p>이름·성별·생년월일·연락처를 남겨 주시면 담당자가 접수 확인 후 연락드립니다.</p>
         </div>
         <div class="g-step">
           <span class="n">02</span>
+          <h3>일정 · 방법 조율</h3>
+          <p>전화·문자·방문 중 편한 방법과 시간을 함께 정합니다.</p>
+        </div>
+        <div class="g-step">
+          <span class="n">03</span>
           <h3>가입 내역 정리</h3>
           <p>가입한 보험과 특약, 갱신 시점을 항목별로 정리합니다.</p>
         </div>
         <div class="g-step">
-          <span class="n">03</span>
-          <h3>부족한 보장 안내</h3>
-          <p>지금 보장에서 비어 있는 부분만 알려드립니다.</p>
+          <span class="n">04</span>
+          <h3>보장 분석 안내</h3>
+          <p>지금 보장에서 비어 있는 부분과 겹치는 부분을 알려드립니다.</p>
         </div>
         <div class="g-step">
-          <span class="n">04</span>
+          <span class="n">05</span>
           <h3>필요할 때만 상담</h3>
-          <p>추가 가입이나 해지는 고객님이 결정하십니다.</p>
+          <p>추가 가입이나 해지는 고객님이 결정하십니다. 결정 전까지 충분히 설명드립니다.</p>
+        </div>
+        <div class="g-step">
+          <span class="n">06</span>
+          <h3>이후 관리</h3>
+          <p>갱신·만기 시점과 사후관리 일정을 안내드립니다.</p>
         </div>
       </div>
 
@@ -734,6 +877,33 @@
       </div>
     </section>
   </div>
+
+  <!-- ⑦-1 자주 묻는 질문 -->
+  <section class="section" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+      <p>상담 전에 미리 확인하시면 더 편안합니다.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span class="q">Q</span>정말 무료로 점검받을 수 있나요?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="a">네. 점검과 상담에는 비용이 들지 않습니다. 가입 여부와 관계없이 지금 가입한 보험의 보장과 보험료 구성을 정리해 드립니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>상담 후 꼭 새로 가입하거나 갈아타야 하나요?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="a">아니요. 가입·해지·전환 여부는 모두 고객님이 결정하십니다. 점검 결과만 안내드리고, 필요하실 때 상담을 이어갑니다. 지금 보험이 잘 갖춰져 있다면 그대로 유지하시는 편이 낫다고 말씀드리기도 합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>상담 시간과 방법은 어떻게 되나요?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="a">신청서에 희망하시는 시간대와 방법을 남겨 주시면 그에 맞춰 연락드립니다. 전화·문자·카톡·방문 상담 중 편하신 방법을 고르실 수 있고, 퇴근 후나 주말 일정도 조율합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>어떤 지역의 고객이 신청할 수 있나요?<span class="plus" aria-hidden="true"></span></summary>
+        <div class="a">경기·인천·서울 등 수도권을 중심으로 상담드리고 있습니다. 방문이 어려우시면 전화·문자로도 점검받으실 수 있으며, 그 외 지역은 일정에 따라 조율해 드립니다.</div>
+      </details>
+    </div>
+  </section>
 
   <!-- ⑧ 상담 안내 -->
   <section class="contact">
