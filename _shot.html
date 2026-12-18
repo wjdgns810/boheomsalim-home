@@ -16,11 +16,19 @@
   var w = parseInt(p.get("w") || "1440", 10);
   var h = parseInt(p.get("h") || "900", 10);
   var y = parseInt(p.get("y") || "0", 10);
+  var noheader = p.get("noheader") === "1";
   var f = document.getElementById("f");
   f.style.width = w + "px";
   f.style.height = h + "px";
   f.addEventListener("load", function () {
-    try { f.contentWindow.scrollTo(0, y); } catch (e) {}
+    try {
+      var d = f.contentDocument;
+      var s = d.createElement("style");
+      s.textContent = "html{scrollbar-width:none} ::-webkit-scrollbar{display:none}" +
+                      (noheader ? " .site-header{display:none !important}" : "");
+      d.head.appendChild(s);
+      f.contentWindow.scrollTo(0, y);
+    } catch (e) {}
   });
   f.src = "./index.html";
 </script>
