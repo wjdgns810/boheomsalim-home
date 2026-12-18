@@ -273,20 +273,23 @@
   .c-card.orange:hover{background:var(--orange-600);}
   .c-card.orange span{color:rgba(255,255,255,.9);}
 
-  /* ── 푸터 ──────────────────────────────────────── */
-  footer{background:#F5F9F7; padding:48px 28px 40px; border-top:1px solid var(--line);}
-  .foot-inner{max-width:1240px; margin:0 auto;}
-  .foot-brand{display:flex; align-items:center; gap:11px; margin-bottom:20px;}
-  .foot-brand .logo-mark{width:34px; height:34px; flex:0 0 34px;}
-  .foot-brand b{display:block; font-size:16px; font-weight:800; color:var(--green-900); letter-spacing:-.5px;}
-  .foot-brand span{display:block; font-size:11.5px; color:var(--gray);}
-  .legal{margin:0 0 16px; font-size:12px; line-height:1.9; color:#7C8B84; letter-spacing:-.1px;}
-  .legal b{color:var(--ink-2); font-weight:700;}
-  .must{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:0 0 18px;}
-  .must .tag{display:inline-block; background:var(--green-900); color:#fff; font-size:10.5px; font-weight:800;
-    padding:4px 9px; border-radius:5px; margin-bottom:9px; letter-spacing:.2px;}
-  .must p{margin:0; font-size:11.5px; line-height:1.75; color:#6E7D76;}
-  .copy{margin:0; font-size:11.5px; color:#A2B0A9;}
+  /* ── 필수안내사항 / 지에이코리아 푸터 ─────────── */
+  .notice-legal{background:#F6F6F7; border-top:1px solid var(--line); padding:46px 28px 36px;}
+  .notice-inner{max-width:1240px; margin:0 auto;}
+  .notice-title{margin:0 0 18px; font-size:20px; font-weight:800; color:#1B1B1B; letter-spacing:-.6px;}
+  .notice-inner .warn{margin:0 0 5px; font-size:13px; line-height:1.75; color:#A63A2B; letter-spacing:-.2px;}
+  .notice-inner .plain{margin:14px 0 0; font-size:12.5px; line-height:1.75; color:#3A3A3A; letter-spacing:-.2px;}
+  .notice-inner hr{border:0; border-top:1px solid #DCDCDC; margin:20px 0 16px;}
+  .notice-inner .sub{margin:0; font-size:12px; line-height:1.7; color:#5C5C5C; letter-spacing:-.1px;}
+  .notice-inner .sub.strong{margin-top:2px; font-weight:700; color:#3A3A3A;}
+  footer.dark{background:#262626; padding:44px 28px 40px;}
+  footer.dark .foot-inner{max-width:1240px; margin:0 auto;}
+  .g-brand{display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+  .g-brand svg{width:46px; height:46px; flex:0 0 46px;}
+  .g-brand b{font-size:24px; font-weight:800; font-style:italic; color:#fff; letter-spacing:-.8px; line-height:1;}
+  .g-brand span{font-size:12.5px; font-weight:600; color:rgba(255,255,255,.58); align-self:flex-end; margin:0 0 3px 2px;}
+  .foot-info{margin:0 0 7px; font-size:12.5px; line-height:1.8; color:rgba(255,255,255,.82); letter-spacing:-.1px;}
+  .foot-copy{margin:20px 0 0; font-size:11.5px; line-height:1.75; color:rgba(255,255,255,.45); letter-spacing:-.1px;}
 
   /* ── 태블릿 / 모바일 ────────────────────────────── */
   @media (max-width:1120px){
@@ -350,6 +353,15 @@
     .contact-inner{padding:44px 18px;}
     .c-card{padding:16px 16px;}
     footer{padding:36px 18px 30px;}
+    footer.dark{padding:32px 18px 30px;}
+    .notice-legal{padding:32px 18px 26px;}
+    .notice-title{font-size:17px; margin-bottom:14px;}
+    .notice-inner .warn{font-size:12px; line-height:1.7;}
+    .notice-inner .plain{font-size:11.5px;}
+    .notice-inner .sub{font-size:11px;}
+    .g-brand b{font-size:20px;}
+    .g-brand svg{width:38px; height:38px; flex:0 0 38px;}
+    .foot-info{font-size:11.5px;}
     .mobile-nav a{padding:14px 18px;}
   }
   @media (max-width:400px){
@@ -525,7 +537,7 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="review-no">손해보험협회 심의필 제00000호 (0000.00.00~0000.00.00)</p>
+        <p class="review-no">준법감시-제00000호(심의필 수령 후 기재 예정)</p>
         <span class="hero-badge"><i></i>무료 보험 점검</span>
         <h1>어떤 보장을<br><mark>찾으시나요?</mark></h1>
         <p class="hero-sub">나에게 필요한 보험료 점검</p>
@@ -934,38 +946,44 @@
   </section>
 </main>
 
-<!-- ⑨ 푸터 -->
-<footer>
+<!-- ⑨ 필수안내사항 -->
+<section class="notice-legal">
+  <div class="notice-inner">
+    <h2 class="notice-title">[ 필수안내사항 ]</h2>
+    <p class="warn">상기 내용은 보험대리점 의견이며, 계약체결에 따른 이익 또는 손실은 보험계약자 등에게 귀속됩니다.</p>
+    <p class="warn">보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서</p>
+    <p class="warn">① 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.</p>
+    <p class="warn">② 가입 상품에 따라 새로운 면책기간 적용 및 보장제한 등 기타 불이익이 발생할 수 있습니다.</p>
+    <p class="plain">주식회사 지에이코리아 보험대리점 (협회 등록번호 : 2009098136)</p>
+    <p class="plain">지에이코리아 경기 라체 사업부 · 보험설계사 김미정 (협회 등록번호 : 20130384030020)</p>
+    <hr>
+    <p class="sub">본 광고는 광고심의 기준을 준수하였으며 유효기간은 심의일로부터 1년입니다.</p>
+    <p class="sub strong">준법감시-제00000호(심의필 수령 후 기재 예정)</p>
+  </div>
+</section>
+
+<!-- ⑩ 지에이코리아 푸터 -->
+<footer class="dark">
   <div class="foot-inner">
-    <div class="foot-brand">
-      <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
-        <rect width="44" height="44" rx="13" fill="#0F6B4E"/>
-        <path d="M22 9.5 31 13v8.2c0 5.6-4 9.9-9 11.3-5-1.4-9-5.7-9-11.3V13l9-3.5Z" fill="#fff"/>
-        <path d="M17.6 22.4l3.2 3.2 6-6.4" stroke="#0F6B4E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="g-brand">
+      <svg viewBox="0 0 64 64" aria-label="지에이코리아">
+        <defs>
+          <linearGradient id="g-mark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#EC008C"/><stop offset="1" stop-color="#BE0067"/>
+          </linearGradient>
+        </defs>
+        <path d="M45 18.5A21.5 21.5 0 1 0 45 45.5" fill="none" stroke="url(#g-mark)"
+              stroke-width="11" stroke-linecap="round"/>
+        <path d="M45 32H29" fill="none" stroke="url(#g-mark)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M43 13.5c6.4 2.4 10.4 7.2 11.8 13" fill="none" stroke="#1E7BC4"
+              stroke-width="7" stroke-linecap="round"/>
       </svg>
-      <span>
-        <b>보험살림</b>
-        <span>우리 집 보험 점검 · 지에이코리아 경기 라체 사업부</span>
-      </span>
+      <b>지에이코리아</b>
+      <span>경기 라체 사업부</span>
     </div>
-
-    <p class="legal">
-      <b>지에이코리아 경기 라체 사업부</b> · 지에이코리아 보험대리점 · 협회 등록번호 2009098136<br>
-      보험설계사 김미정 · 협회 등록번호 20130384030020<br>
-      손해보험협회 심의필 제00000호 (0000.00.00~0000.00.00)<br>
-      본 광고는 손해보험협회 광고심의기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다.
-    </p>
-
-    <div class="must">
-      <span class="tag">필수 확인</span>
-      <p>상기 내용은 보험설계사의 의견이며 계약체결에 따른 이익 또는 손실은 보험계약자 등에게 귀속됩니다.<br>
-      보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서<br>
-      ① 질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.<br>
-      ② 가입 상품에 따라 새로운 면책기간 적용 및 보장제한 등 기타 불이익이 발생할 수 있습니다.</p>
-    </div>
-
-    <p class="legal" style="margin-bottom:6px">본 페이지는 무료 보험 점검 신청 안내 페이지이며, 특정 보험상품의 가입 권유를 목적으로 하지 않습니다.</p>
-    <p class="copy">© 보험살림 · 지에이코리아주식회사</p>
+    <p class="foot-info">대표자 : 변광식 &nbsp;·&nbsp; 사업자등록번호 : 201-86-13140</p>
+    <p class="foot-info">주소 : (04315) 서울특별시 용산구 원효로90길 11, 10층(원효로1가, 용산더프라임 업무동)</p>
+    <p class="foot-copy">본 페이지는 무료 보험 점검 신청 안내 페이지이며, 특정 보험상품의 가입 권유를 목적으로 하지 않습니다.<br>© 지에이코리아 경기 라체 사업부 · 보험살림</p>
   </div>
 </footer>
 
